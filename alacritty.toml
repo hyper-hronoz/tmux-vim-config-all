@@ -1,0 +1,98 @@
+colors.draw_bold_text_with_bright_colors = true
+
+[env]
+TERM = "xterm-256color"
+
+[window]
+dynamic_padding = true
+decorations = "full"
+decorations_theme_variant = "dark"
+title = "Alacritty@Garuda"
+opacity = 1
+
+  [window.dimensions]
+  columns = 100
+  lines = 30
+
+  [window.class]
+  instance = "Alacritty"
+  general = "Alacritty"
+
+[scrolling]
+history = 10_000
+multiplier = 3
+
+[font]
+size = 14
+
+  [font.normal]
+  family = "Code New Roman"
+
+  [font.bold]
+  family = "Code New Roman"
+
+  [font.italic]
+  family = "Code New Roman"
+
+  [font.bold_italic]
+  family = "Code New Roman"
+
+[cursor]
+style = "Block"
+
+[terminal.shell]
+program = "/usr/bin/fish"
+args = [ "--login" ]
+
+[mouse]
+hide_when_typing = true
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Shift"
+action = "Paste"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "Insert"
+mods = "Shift"
+action = "PasteSelection"
+
+[[keyboard.bindings]]
+key = "Key0"
+mods = "Control"
+action = "ResetFontSize"
+
+[[keyboard.bindings]]
+key = "Equals"
+mods = "Control"
+action = "IncreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Plus"
+mods = "Control"
+action = "IncreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Minus"
+mods = "Control"
+action = "DecreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Minus"
+mods = "Control"
+action = "DecreaseFontSize"
+
+[general]
+live_config_reload = true
+import = [ "~/.config/alacritty/themes/themes/catppuccin_mocha.toml" ]
+
+[terminal]
+
+[colors.primary]
+# background = "0x000000"
+
