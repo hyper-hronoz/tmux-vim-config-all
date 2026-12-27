@@ -1,0 +1,8 @@
+# OpenCode runtime/secret files
+opencode/.env
+opencode/.env.*
+opencode/service.json
+opencode/antigravity-accounts.json
+opencode/antigravity-accounts.json.*.tmp
+opencode/antigravity-signature-cache.json
+opencode/antigravity-logs/

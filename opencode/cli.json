@@ -1,0 +1,8 @@
+{
+  "keybinds": {
+    "app.exit": "ctrl+q",
+    "prompt.clear": "none",
+    "session.tab.next": "shift+l,ctrl+tab,alt+down",
+    "session.tab.previous": "shift+h,ctrl+shift+tab,alt+up"
+  }
+}

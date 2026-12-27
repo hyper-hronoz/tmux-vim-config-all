@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "**/.env", "effect": "deny" },
+    { "action": "read", "resource": "**/.env.*", "effect": "deny" }
+  ],
+
+  "provider": {
+    "inferaft": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Inferaft",
+      "options": {
+        "baseURL": "https://inferaft.com/v1",
+        "apiKey": "{env:INFERAFT_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "limit": {
+            "context": 1048560,
+            "output": 393216
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    "opencode-antigravity-auth@2.1.2"
+  ]
+}
