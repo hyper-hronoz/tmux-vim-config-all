@@ -1,0 +1,15 @@
+#!/bin/sh
+# Запуск Antigravity CLI (agy) через Happ.
+# Happ поднимает локальный HTTP-прокси на 127.0.0.1:10809 и SOCKS5 на 127.0.0.1:10808.
+# Скрипт лежит в ~/.local/bin и перехватывает вызов `agy` (этот каталог раньше в PATH).
+
+export HTTP_PROXY="http://127.0.0.1:10809"
+export HTTPS_PROXY="http://127.0.0.1:10809"
+export ALL_PROXY="socks5h://127.0.0.1:10808"
+export http_proxy="$HTTP_PROXY"
+export https_proxy="$HTTPS_PROXY"
+export all_proxy="$ALL_PROXY"
+export NO_PROXY="localhost,127.0.0.1,::1"
+export no_proxy="$NO_PROXY"
+
+exec /usr/bin/agy "$@"
