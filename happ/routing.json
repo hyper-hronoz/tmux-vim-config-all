@@ -1,0 +1,66 @@
+{
+  "routings": [
+    {
+      "name": "RU Direct",
+      "globalProxy": false,
+      "blockIp": [],
+      "blockSites": [],
+      "directIp": [
+        "geoip:ru",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "169.254.0.0/16",
+        "224.0.0.0/4",
+        "255.255.255.255"
+      ],
+      "directSites": [
+        "geosite:category-ru",
+        "geosite:category-gov-ru",
+        "geosite:category-bank-ru",
+        "geosite:category-media-ru",
+        "geosite:category-retail-ru",
+        "geosite:category-ecommerce-ru",
+        "geosite:category-entertainment-ru",
+        "geosite:category-travel-ru",
+        "geosite:tld-ru",
+        "geosite:yandex",
+        "geosite:vk",
+        "geosite:mailru-group",
+        "geosite:ozon",
+        "geosite:wildberries",
+        "geosite:avito",
+        "geosite:kinopoisk",
+        "geosite:rutube",
+        "geosite:2gis",
+        "geosite:mosmetro",
+        "geosite:kaspersky",
+        "geosite:drweb",
+        "geosite:rutracker",
+        "geosite:hdrezka"
+      ],
+      "proxyIp": [],
+      "proxySites": [],
+      "dnsHosts": {},
+      "domainStrategy": "IPIfNonMatch",
+      "domesticDnsDomain": "",
+      "domesticDnsIp": "",
+      "domesticDnsType": "",
+      "fakeDns": false,
+      "geoIpUrl": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat",
+      "geoSiteUrl": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat",
+      "remoteDnsDomain": "",
+      "remoteDnsIp": "",
+      "remoteDnsType": "",
+      "routingOrder": "direct-proxy-block",
+      "lastUpdated": 0,
+      "timeLoadGeoIp": 0,
+      "timeLoadGeoSite": 0,
+      "geoFilesError": 0
+    }
+  ],
+  "activeRoutingName": "RU Direct",
+  "routingNames": [
+    "RU Direct"
+  ]
+}

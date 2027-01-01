@@ -23,6 +23,86 @@ vim.api.nvim_create_autocmd("SwapExists", {
   end,
 })
 
+-- Deny attaching .env and .env.* files to OpenCode prompts (current file,
+-- @-mentions, file picker, quick chat, etc.). Symlink targets are checked too.
+local function opencode_prompt_guard(file_paths)
+  for _, path in ipairs(file_paths or {}) do
+    local candidates = { path }
+    local absolute = vim.fn.fnamemodify(path, ":p")
+    local resolved = vim.fn.resolve(absolute)
+    if resolved ~= "" and resolved ~= absolute then table.insert(candidates, resolved) end
+    for _, candidate in ipairs(candidates) do
+      local name = vim.fn.fnamemodify(candidate, ":t"):lower()
+      if name == ".env" or name:match("^%.env%.") then return false end
+    end
+  end
+  return true
+end
+
+-- The opencode.nvim panel is made of ordinary splits and its WinClosed autocmd
+-- tears the whole panel down (including the input draft) if any of its windows
+-- closes. Protect it from accidental keys/commands while keeping intentional
+-- hide/show via <Space>oq / <Space>og and the plugin's own nvim_win_close calls.
+local opencode_panel_filetypes = {
+  opencode = true,
+  opencode_output = true,
+  opencode_footer = true,
+  opencode_session_tabs = true,
+}
+
+local function is_opencode_panel_buf(buf)
+  return type(buf) == "number"
+    and vim.api.nvim_buf_is_valid(buf)
+    and opencode_panel_filetypes[vim.bo[buf].filetype] == true
+end
+
+local function notify_opencode_panel_protected()
+  vim.notify(
+    "OpenCode panel stays open here; use <Space>oq to close it or <Space>og to toggle.",
+    vim.log.levels.WARN
+  )
+end
+
+local function protect_opencode_panel_buf(buf)
+  if not is_opencode_panel_buf(buf) then return end
+  local base = { buffer = buf, silent = true }
+  -- AstroNvim maps q to <Cmd>close<CR> on nofile buffers; override that (and
+  -- the macro-recording fallback) with a no-op inside the OpenCode panel.
+  vim.keymap.set("n", "q", "<Nop>", vim.tbl_extend("force", base, {
+    nowait = true,
+    desc = "Disabled in OpenCode panel",
+  }))
+  for _, lhs in ipairs({ "<Leader>q", "<Leader>c", "<Leader>C" }) do
+    vim.keymap.set("n", lhs, notify_opencode_panel_protected, vim.tbl_extend("force", base, {
+      desc = "OpenCode panel protected",
+    }))
+  end
+end
+
+local function pin_opencode_panel_win(win)
+  if not win or not vim.api.nvim_win_is_valid(win) then return end
+  if not is_opencode_panel_buf(vim.api.nvim_win_get_buf(win)) then return end
+  pcall(vim.api.nvim_set_option_value, "winpinned", true, { win = win })
+end
+
+local opencode_panel_group = vim.api.nvim_create_augroup("user_opencode_panel_guard", { clear = true })
+vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter", "WinEnter" }, {
+  group = opencode_panel_group,
+  desc = "Protect OpenCode panel buffers and windows from accidental closing",
+  callback = function(args)
+    local buf = args.buf
+    local function apply()
+      protect_opencode_panel_buf(buf)
+      for _, win in ipairs(vim.api.nvim_list_wins()) do
+        pin_opencode_panel_win(win)
+      end
+    end
+    apply()
+    -- Run after AstroNvim's BufWinEnter q_close_windows autocmd has installed q.
+    vim.schedule(apply)
+  end,
+})
+
 local opencode_manual_size = { width = false, height = false }
 
 local function is_opencode_split(win)
@@ -214,6 +294,18 @@ return {
     },
     opts = {
       preferred_picker = "snacks",
+      prompt_guard = opencode_prompt_guard,
+      keymap = {
+        -- Esc should only leave insert/cancel completion, not close the panel.
+        input_window = { ["<esc>"] = false },
+        output_window = { ["<esc>"] = false },
+      },
+      ui = {
+        input = {
+          -- Wrap long lines in the prompt input and keep height calc in sync.
+          text = { wrap = true },
+        },
+      },
     },
     config = function(_, opts)
       require("opencode").setup(opts)

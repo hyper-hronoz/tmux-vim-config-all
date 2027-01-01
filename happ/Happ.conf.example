@@ -1,0 +1,8 @@
+[Preferences]
+AdvancedSettings\systemProxy=false
+AdvancedSettings\tun=true
+TunnelSettings\Muxing\muxingTcpConcurrency=8
+TunnelSettings\Muxing\muxingXudpConcurrency=8
+TunnelSettings\Noises\noisesSchemaV2=true
+TunnelSettings\Routing\selectedRoutingRule=RU Direct
+TunnelSettings\Routing\useRouting=true

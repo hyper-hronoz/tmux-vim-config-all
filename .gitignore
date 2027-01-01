@@ -6,3 +6,10 @@ opencode/antigravity-accounts.json
 opencode/antigravity-accounts.json.*.tmp
 opencode/antigravity-signature-cache.json
 opencode/antigravity-logs/
+
+# Happ runtime/secret files
+happ/Happ.conf
+happ/subs.db
+happ/subs.db-*
+happ/*.bak
+happ/*.bak-*
